@@ -5,7 +5,7 @@ from src.outputModule import outputModule
 class windowModule(outputModule):
     def __init__(self, windowName:str ='expressToolOutput'):
         self.windowName = windowName
-        cv2.namedWindow(windowName, cv2.WINDOW_AUTOSIZE)
+        cv2.namedWindow(self.windowName, cv2.WINDOW_AUTOSIZE)
 
     def outputImg(self, img: np.ndarray) -> int:
         if img is None:

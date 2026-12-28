@@ -1,9 +1,13 @@
+import sys
+print('sys.path: ', sys.path)
+
 import argparse
 from src.core import Core
 from src.renderer import Renderer
 import json
 import os
-from src.config import ConfigInfo
+from src.config import ConfigInfo, readConfigInfo, writeConfigInfo
+# import sys
 
 def run(config_info: ConfigInfo):
     renderImg = config_info.render_img
@@ -30,6 +34,7 @@ def run(config_info: ConfigInfo):
         from src.windowModule import windowModule
         renderImg = True
         sendImgPath = False
+        print('config_info.window_name: ', config_info.window_name)
         output_module = windowModule(config_info.window_name)
     elif config_info.output_type == 'ws' or config_info.output_type == 'webserver':
         from src.webModule import webOutputModule
@@ -65,4 +70,10 @@ def run(config_info: ConfigInfo):
 
     coreObj.run()
 
-        
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('-c', '--config_file', default='')
+    args = parser.parse_args()
+    if args.config_file != '':
+        config_info = readConfigInfo(args.config_file)
+    run(config_info)

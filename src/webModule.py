@@ -51,7 +51,7 @@ class webOutputModule(outputModule):
             global avatar_img_base64
             avatar_img_base64 = 'data:image/jpeg;base64,' + base64_bytes.decode('utf-8')
             request_obj = {'img': avatar_img_base64}
-            request_url = 'http://127.0.0.1:'+self.port+'/changeImg'
+            request_url = 'http://127.0.0.1:{}/changeImg'.format(self.port)
             try:
                 requests.post(request_url, json=request_obj, timeout=1)
             except Timeout:

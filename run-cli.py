@@ -3,10 +3,28 @@ import json
 import os
 from src.run import run
 from src.config import ConfigInfo, readConfigInfo, writeConfigInfo
+from PyQt6 import QtCore, QtGui, QtWidgets
+import subprocess
+import sys
 
-config_path = './config.json'
+class WindowForExiting():
+    def __init__(self, mainProc):
+        self.mainProc = mainProc
+    def setupUi(self, MainWindow):
+        MainWindow.setObjectName("WindowForExitingExpressionTool")
+        MainWindow.resize(200, 100)
+        self.centralWidget = QtWidgets.QWidget(parent=MainWindow)
+        MainWindow.setCentralWidget(self.centralWidget)
+        self.mainLayout = QtWidgets.QVBoxLayout(self.centralWidget)
+        self.mainTextLabel = QtWidgets.QLabel('Close this window to exit expressionTool')
+        self.mainLayout.addWidget(self.mainTextLabel)
+    def closeEvent(self, event):
+        if self.mainProc != None:
+            print('mainProc terminate!')
+            self.mainProc.terminate()
 
 if __name__ == '__main__':
+
     parser = argparse.ArgumentParser()
     parser.add_argument('-o', '--output_type', default='w')
     parser.add_argument('-i', '--input_type', default='w')
@@ -36,4 +54,19 @@ if __name__ == '__main__':
 
         writeConfigInfo(config_info, 'config.json')
 
-    run(config_info)
+    # threading.Thread(target=run, args=(config_info, ))
+
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.getcwd()
+    mainProcess = subprocess.Popen(['python3', 'src/run.py', '-c', 'config.json'], env=env)
+    app = QtWidgets.QApplication(sys.argv)
+    MainWindow = QtWidgets.QMainWindow()
+    ui = WindowForExiting(mainProc = mainProcess)
+    ui.setupUi(MainWindow)
+
+    MainWindow.show()
+
+    print('If you can see this, the process is not blocked!')
+
+    # mainThread.start()
+    sys.exit(app.exec())
