@@ -206,7 +206,7 @@ class Ui_MainWindow(object):
             webcamIdx = self.webcamCombo.currentIndex()
         elif self.obsInputBtn.isChecked():
             input_method = 'o'
-            obsInputSource = self.obsInputEdit.toPlainText()
+            obsInputSource = self.obsInputEdit.text()
         elif self.hotkeyInputBtn.isChecked():
             input_method = 'h'
 
@@ -215,14 +215,14 @@ class Ui_MainWindow(object):
             output_method = 'w'
         elif self.obsOutputBtn.isChecked():
             output_method = 'o'
-            obsOutputSource = self.obsOutputEdit.toPlainText()
+            obsOutputSource = self.obsOutputEdit.text()
         elif self.webserverOutputBtn.isChecked():
             output_method = 'ws'
         elif self.hotkeyOutputBtn.isChecked():
             output_method = 'h'
 
         config_info = ConfigInfo()
-        config_info.setIsDebug(True)
+        config_info.setIsDebug(False)
         config_info.setInputType(input_method)
         config_info.setOutputType(output_method)
         if input_method == 'w':

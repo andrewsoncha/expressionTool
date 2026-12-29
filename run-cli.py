@@ -7,18 +7,19 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 import subprocess
 import sys
 
-class WindowForExiting():
+class WindowForExiting(QtWidgets.QMainWindow):
     def __init__(self, mainProc):
-        self.mainProc = mainProc
-    def setupUi(self, MainWindow):
-        MainWindow.setObjectName("WindowForExitingExpressionTool")
-        MainWindow.resize(200, 100)
-        self.centralWidget = QtWidgets.QWidget(parent=MainWindow)
-        MainWindow.setCentralWidget(self.centralWidget)
+        super().__init__()
+        self.setObjectName("WindowForExitingExpressionTool")
+        self.resize(200, 100)
+        self.centralWidget = QtWidgets.QWidget(parent=self)
+        self.setCentralWidget(self.centralWidget)
         self.mainLayout = QtWidgets.QVBoxLayout(self.centralWidget)
         self.mainTextLabel = QtWidgets.QLabel('Close this window to exit expressionTool')
         self.mainLayout.addWidget(self.mainTextLabel)
+        self.mainProc = mainProc
     def closeEvent(self, event):
+        print('closeEvent!')
         if self.mainProc != None:
             print('mainProc terminate!')
             self.mainProc.terminate()
@@ -60,10 +61,7 @@ if __name__ == '__main__':
     env["PYTHONPATH"] = os.getcwd()
     mainProcess = subprocess.Popen(['python3', 'src/run.py', '-c', 'config.json'], env=env)
     app = QtWidgets.QApplication(sys.argv)
-    MainWindow = QtWidgets.QMainWindow()
-    ui = WindowForExiting(mainProc = mainProcess)
-    ui.setupUi(MainWindow)
-
+    MainWindow = WindowForExiting(mainProc = mainProcess)
     MainWindow.show()
 
     print('If you can see this, the process is not blocked!')
